@@ -26,3 +26,507 @@
       --radius: 12px;
       --radius-sm: 8px;
     }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0d0d1f 0%, #131330 50%, #0f2a50 100%);
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 25% 50%, rgba(127,119,221,0.25) 0%, transparent 55%),
+        radial-gradient(circle at 75% 30%, rgba(29,158,117,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(55,138,221,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .math-deco {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(255,255,255,0.04);
+      font-size: 1rem;
+      user-select: none;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: var(--teal-light);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+    }
+    .hero-title span { color: var(--teal-light); }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: .75rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .badge-row {
+      display: flex;
+      gap: .5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .badge-q { background: rgba(175,169,236,0.15); color: var(--purple-light); border: 1px solid rgba(175,169,236,0.25); }
+    .badge-r { background: rgba(93,202,165,0.15); color: var(--teal-light); border: 1px solid rgba(93,202,165,0.25); }
+    .badge-c { background: rgba(133,183,235,0.15); color: var(--blue-light); border: 1px solid rgba(133,183,235,0.25); }
+
+    /* MAIN */
+    .main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      letter-spacing: .5px;
+      margin-bottom: .75rem;
+      text-transform: uppercase;
+    }
+
+    /* INPUT */
+    .input-row { display: flex; gap: .5rem; }
+    .poly-input {
+      flex: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      padding: 11px 14px;
+      border: 1px solid var(--border2);
+      border-radius: var(--radius-sm);
+      background: var(--bg3);
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .poly-input::placeholder { color: var(--text3); }
+    .poly-input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(127,119,221,0.15);
+    }
+    .go-btn {
+      padding: 11px 22px;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: background .15s, transform .1s;
+      white-space: nowrap;
+    }
+    .go-btn:hover { background: var(--purple-light); }
+    .go-btn:active { transform: scale(0.97); }
+    .go-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* CHIPS */
+    .examples-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+    .ex-chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border: 1px solid var(--border2);
+      border-radius: 20px;
+      cursor: pointer;
+      color: var(--text2);
+      font-family: 'JetBrains Mono', monospace;
+      transition: all .1s;
+      background: transparent;
+    }
+    .ex-chip:hover { border-color: var(--purple); color: var(--purple-light); }
+
+    /* RESULT */
+    .result-header {
+      font-size: 13px;
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+      padding-bottom: .85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      word-break: break-all;
+    }
+    .result-header strong { color: var(--text2); }
+    .domain-block { margin-bottom: .85rem; }
+    .domain-block:last-child { margin-bottom: 0; }
+    .domain-label {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: .4rem;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .dl-q { background: rgba(127,119,221,0.15); color: var(--purple-light); }
+    .dl-r { background: rgba(29,158,117,0.15); color: var(--teal-light); }
+    .dl-c { background: rgba(55,138,221,0.15); color: var(--blue-light); }
+    .domain-result {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: var(--text);
+      padding: 10px 14px;
+      background: var(--bg3);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid transparent;
+      word-break: break-all;
+      line-height: 1.5;
+    }
+    .dr-q { border-left-color: var(--purple); }
+    .dr-r { border-left-color: var(--teal); }
+    .dr-c { border-left-color: var(--blue); }
+    .impossible { color: var(--text3); font-style: italic; }
+
+    /* LOADING */
+    .loading-dots {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: .5rem 0;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      animation: bounce .6s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: .12s; }
+    .dot:nth-child(3) { animation-delay: .24s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-7px); }
+    }
+
+    /* ERROR */
+    .error-msg {
+      display: none;
+      color: #f09595;
+      font-size: 13px;
+      margin-top: .6rem;
+      padding: 8px 12px;
+      background: rgba(240,149,149,0.08);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid #E24B4A;
+    }
+
+    /* HISTORY */
+    .history-title {
+      font-size: 11px;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: .6rem;
+      font-weight: 500;
+    }
+    .history-item {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg3);
+      margin-bottom: .35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background .1s;
+      color: var(--text2);
+      gap: 1rem;
+    }
+    .history-item:hover { background: #252540; color: var(--text); }
+    .history-preview {
+      color: var(--text3);
+      font-size: 11px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    /* SYNTAX GUIDE */
+    .syntax-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: .5rem;
+      margin-top: .5rem;
+    }
+    .syntax-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: var(--bg3);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+    .syntax-math { color: var(--text2); }
+    .syntax-code { font-family: 'JetBrains Mono', monospace; color: var(--purple-light); font-size: 12px; }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 12px;
+      color: var(--text3);
+      border-top: 1px solid var(--border);
+    }
+    .footer a { color: var(--text3); text-decoration: none; }
+    .footer a:hover { color: var(--text2); }
+
+    /* SCROLL FADE-IN */
+    .fade-in { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="math-deco" style="top:8%;left:4%">x² - 5x + 6</div>
+  <div class="math-deco" style="top:55%;left:2%">(x-2)(x-3)</div>
+  <div class="math-deco" style="top:15%;right:3%">x⁴ - 1</div>
+  <div class="math-deco" style="top:62%;right:2%">(x-i)(x+i)</div>
+  <div class="math-deco" style="top:38%;left:15%">∀x ∈ ℂ</div>
+  <div class="math-deco" style="top:40%;right:12%">√2 · i</div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">수학 계산 도구</div>
+    <h1 class="hero-title">손민수의 <span>인수분해</span> 연구소</h1>
+    <p class="hero-sub">다항식을 유리수 · 실수 · 복소수 범위에서 완전 분해합니다<br>입력 하나로 세 가지 수 체계의 결과를 동시에 확인하세요</p>
+    <div class="badge-row">
+      <span class="badge badge-q">유리수 범위 ℚ</span>
+      <span class="badge badge-r">실수 범위 ℝ</span>
+      <span class="badge badge-c">복소수 범위 ℂ</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INPUT CARD -->
+  <div class="card fade-in">
+    <div class="card-label">다항식 입력</div>
+    <div class="input-row">
+      <input class="poly-input" id="polyInput" placeholder="예: x**2 + 1" autocomplete="off" spellcheck="false" />
+      <button class="go-btn" id="goBtn" onclick="factorize()">분해하기</button>
+    </div>
+    <div class="examples-row" id="examplesRow"></div>
+    <div class="error-msg" id="errMsg"></div>
+  </div>
+
+  <!-- RESULT CARD -->
+  <div class="card fade-in" id="resultArea" style="display:none">
+    <div class="result-header" id="resultHeader"></div>
+    <div id="resultDomains"></div>
+    <div class="loading-dots" id="loadingDots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY CARD -->
+  <div class="card fade-in" id="historyCard" style="display:none">
+    <div class="history-title">최근 계산 기록</div>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- SYNTAX CARD -->
+  <div class="card fade-in">
+    <div class="card-label">입력 형식 안내</div>
+    <div class="syntax-grid">
+      <div class="syntax-row"><span class="syntax-math">x²</span><span class="syntax-code">x**2</span></div>
+      <div class="syntax-row"><span class="syntax-math">x³</span><span class="syntax-code">x**3</span></div>
+      <div class="syntax-row"><span class="syntax-math">3x</span><span class="syntax-code">3*x</span></div>
+      <div class="syntax-row"><span class="syntax-math">2x²+1</span><span class="syntax-code">2*x**2+1</span></div>
+      <div class="syntax-row"><span class="syntax-math">x⁴-1</span><span class="syntax-code">x**4-1</span></div>
+      <div class="syntax-row"><span class="syntax-math">복소수 허수</span><span class="syntax-code">I (대문자)</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  손민수 인수분해 연구소 &nbsp;·&nbsp; Powered by Claude AI &nbsp;·&nbsp; 수학은 아름답다 ✦
+</div>
+
+<script>
+  const EXAMPLES = [
+    "x**2 + 1",
+    "x**2 - 2",
+    "x**4 - 1",
+    "x**3 + 1",
+    "x**2 + 4",
+    "2*x**2 + 7*x + 3",
+    "x**3 - 6*x**2 + 11*x - 6"
+  ];
+
+  const exRow = document.getElementById('examplesRow');
+  EXAMPLES.forEach(e => {
+    const chip = document.createElement('span');
+    chip.className = 'ex-chip';
+    chip.textContent = e;
+    chip.onclick = () => { document.getElementById('polyInput').value = e; factorize(); };
+    exRow.appendChild(chip);
+  });
+
+  document.getElementById('polyInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') factorize();
+  });
+
+  let history = [];
+
+  async function factorize() {
+    const input = document.getElementById('polyInput').value.trim();
+    if (!input) return;
+
+    const errMsg = document.getElementById('errMsg');
+    errMsg.style.display = 'none';
+    const resultArea = document.getElementById('resultArea');
+    const loadingDots = document.getElementById('loadingDots');
+    const resultDomains = document.getElementById('resultDomains');
+    const resultHeader = document.getElementById('resultHeader');
+
+    resultArea.style.display = 'block';
+    resultDomains.innerHTML = '';
+    resultHeader.innerHTML = '';
+    loadingDots.style.display = 'flex';
+    document.getElementById('goBtn').disabled = true;
+
+    const systemPrompt = `You are a polynomial factorization engine. Given a polynomial expression string, factorize it in three domains: rational (Q), real (R), and complex (C).
+
+CRITICAL: Return ONLY valid JSON. No markdown, no backticks, no explanation.
+
+Format:
+{"rational": "result or null", "real": "result or null", "complex": "result or null", "error": null}
+
+Rules:
+- Use sympy-style notation: (x - 2)*(x + 3), I for imaginary unit, sqrt() for radicals
+- If cannot be factored in a domain, return null for that domain
+- If input is invalid, set error to a short message in Korean
+- For complex: always try to factor completely
+- Do NOT include the original expression if it cannot be factored — return null instead`;
+
+    try {
+      const resp = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 500,
+          system: systemPrompt,
+          messages: [{ role: "user", content: `Factorize this polynomial: ${input}` }]
+        })
+      });
+
+      const data = await resp.json();
+      const text = data.content?.map(i => i.text || '').join('').replace(/```json|```/g, '').trim();
+
+      let parsed;
+      try { parsed = JSON.parse(text); } catch (e) { throw new Error("응답 파싱 실패"); }
+
+      loadingDots.style.display = 'none';
+
+      if (parsed.error) {
+        errMsg.textContent = '입력 오류: ' + parsed.error;
+        errMsg.style.display = 'block';
+        resultArea.style.display = 'none';
+        document.getElementById('goBtn').disabled = false;
+        return;
+      }
+
+      resultHeader.innerHTML = `<strong>▸</strong> ${input}`;
+
+      const DOMAINS = [
+        { key: 'rational', label: '유리수 범위 (ℚ)', cls: 'q' },
+        { key: 'real',     label: '실수 범위 (ℝ)',   cls: 'r' },
+        { key: 'complex',  label: '복소수 범위 (ℂ)', cls: 'c' }
+      ];
+
+      DOMAINS.forEach(d => {
+        const val = parsed[d.key];
+        const block = document.createElement('div');
+        block.className = 'domain-block';
+        block.innerHTML = `
+          <div class="domain-label dl-${d.cls}">${d.label}</div>
+          <div class="domain-result dr-${d.cls}${!val ? ' impossible' : ''}">${val || '인수분해 불가'}</div>
+        `;
+        resultDomains.appendChild(block);
+      });
+
+      history.unshift({ input, rational: parsed.rational, real: parsed.real, complex: parsed.complex });
+      if (history.length > 6) history.pop();
+      renderHistory();
+
+    } catch (err) {
+      loadingDots.style.display = 'none';
+      errMsg.textContent = '오류가 발생했습니다: ' + err.message;
+      errMsg.style.display = 'block';
+    }
+
+    document.getElementById('goBtn').disabled = false;
+  }
+
+  function renderHistory() {
+    const card = document.getElementById('historyCard');
+    const list = document.getElementById('historyList');
+    if (history.length === 0) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    list.innerHTML = '';
+    history.forEach(h => {
+      const preview = h.complex || h.real || h.rational || '불가';
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.innerHTML = `<span>${h.input}</span><span class="history-preview">${preview}</span>`;
+      item.onclick = () => { document.getElementById('polyInput').value = h.input; factorize(); };
+      list.appendChild(item);
+    });
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
