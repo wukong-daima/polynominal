@@ -5,158 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>손민수의 인수분해 연구소</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.3/math.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0f0f1a;
-      --bg2: #16162a;
-      --bg3: #1e1e35;
-      --border: rgba(255,255,255,0.08);
-      --border2: rgba(255,255,255,0.14);
-      --text: #e8e8f0;
-      --text2: #9090b0;
-      --text3: #5a5a7a;
-      --purple: #7F77DD;
-      --purple-light: #AFA9EC;
-      --teal: #1D9E75;
-      --teal-light: #5DCAA5;
-      --blue: #378ADD;
-      --blue-light: #85B7EB;
-      --radius: 12px;
-      --radius-sm: 8px;
+      --bg: #0f0f1a; --bg2: #16162a; --bg3: #1e1e35;
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+      --text: #e8e8f0; --text2: #9090b0; --text3: #5a5a7a;
+      --purple: #7F77DD; --purple-light: #AFA9EC;
+      --teal: #1D9E75; --teal-light: #5DCAA5;
+      --blue: #378ADD; --blue-light: #85B7EB;
+      --radius: 12px; --radius-sm: 8px;
     }
-
-    body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
     /* HERO */
     .hero {
       background: linear-gradient(135deg, #0d0d1f 0%, #131330 50%, #0f2a50 100%);
-      padding: 4rem 2rem 3rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+      padding: 4rem 2rem 3rem; text-align: center; position: relative; overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
     .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 25% 50%, rgba(127,119,221,0.25) 0%, transparent 55%),
-        radial-gradient(circle at 75% 30%, rgba(29,158,117,0.15) 0%, transparent 50%),
-        radial-gradient(circle at 50% 100%, rgba(55,138,221,0.1) 0%, transparent 50%);
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 25% 50%, rgba(127,119,221,0.25) 0%, transparent 55%),
+                  radial-gradient(circle at 75% 30%, rgba(29,158,117,0.15) 0%, transparent 50%);
       pointer-events: none;
     }
-    .math-deco {
-      position: absolute;
-      font-family: 'JetBrains Mono', monospace;
-      color: rgba(255,255,255,0.04);
-      font-size: 1rem;
-      user-select: none;
-      pointer-events: none;
-    }
+    .math-deco { position: absolute; font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,0.04); font-size: 1rem; user-select: none; pointer-events: none; }
     .hero-inner { position: relative; z-index: 1; }
-    .hero-eyebrow {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      color: var(--teal-light);
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-    .hero-title {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -1.5px;
-      line-height: 1.15;
-    }
+    .hero-eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 2px; color: var(--teal-light); text-transform: uppercase; margin-bottom: 1rem; }
+    .hero-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; color: #fff; letter-spacing: -1.5px; line-height: 1.15; }
     .hero-title span { color: var(--teal-light); }
-    .hero-sub {
-      font-size: 1rem;
-      color: rgba(255,255,255,0.5);
-      margin-top: .75rem;
-      font-weight: 300;
-      line-height: 1.6;
-    }
-    .badge-row {
-      display: flex;
-      gap: .5rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 11px;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-weight: 500;
-    }
+    .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-top: .75rem; font-weight: 300; line-height: 1.6; }
+    .badge-row { display: flex; gap: .5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    .badge { font-size: 11px; padding: 5px 12px; border-radius: 20px; font-weight: 500; }
     .badge-q { background: rgba(175,169,236,0.15); color: var(--purple-light); border: 1px solid rgba(175,169,236,0.25); }
     .badge-r { background: rgba(93,202,165,0.15); color: var(--teal-light); border: 1px solid rgba(93,202,165,0.25); }
     .badge-c { background: rgba(133,183,235,0.15); color: var(--blue-light); border: 1px solid rgba(133,183,235,0.25); }
 
     /* MAIN */
-    .main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
-    }
-
-    /* CARD */
-    .card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .card-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text2);
-      letter-spacing: .5px;
-      margin-bottom: .75rem;
-      text-transform: uppercase;
-    }
+    .main { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+    .card-label { font-size: 12px; font-weight: 500; color: var(--text2); letter-spacing: .5px; margin-bottom: .75rem; text-transform: uppercase; }
 
     /* INPUT */
     .input-row { display: flex; gap: .5rem; }
     .poly-input {
-      flex: 1;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      padding: 11px 14px;
-      border: 1px solid var(--border2);
-      border-radius: var(--radius-sm);
-      background: var(--bg3);
-      color: var(--text);
-      outline: none;
+      flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 15px; padding: 11px 14px;
+      border: 1px solid var(--border2); border-radius: var(--radius-sm);
+      background: var(--bg3); color: var(--text); outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
     .poly-input::placeholder { color: var(--text3); }
-    .poly-input:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(127,119,221,0.15);
-    }
+    .poly-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(127,119,221,0.15); }
     .go-btn {
-      padding: 11px 22px;
-      background: var(--purple);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: 'Noto Sans KR', sans-serif;
-      transition: background .15s, transform .1s;
-      white-space: nowrap;
+      padding: 11px 22px; background: var(--purple); color: #fff; border: none;
+      border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif; transition: background .15s, transform .1s; white-space: nowrap;
     }
     .go-btn:hover { background: var(--purple-light); }
     .go-btn:active { transform: scale(0.97); }
@@ -165,157 +70,53 @@
     /* CHIPS */
     .examples-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
     .ex-chip {
-      font-size: 11px;
-      padding: 4px 10px;
-      border: 1px solid var(--border2);
-      border-radius: 20px;
-      cursor: pointer;
-      color: var(--text2);
-      font-family: 'JetBrains Mono', monospace;
-      transition: all .1s;
-      background: transparent;
+      font-size: 11px; padding: 4px 10px; border: 1px solid var(--border2); border-radius: 20px;
+      cursor: pointer; color: var(--text2); font-family: 'JetBrains Mono', monospace;
+      transition: all .1s; background: transparent;
     }
     .ex-chip:hover { border-color: var(--purple); color: var(--purple-light); }
 
     /* RESULT */
-    .result-header {
-      font-size: 13px;
-      color: var(--text3);
-      font-family: 'JetBrains Mono', monospace;
-      padding-bottom: .85rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      word-break: break-all;
-    }
+    .result-header { font-size: 13px; color: var(--text3); font-family: 'JetBrains Mono', monospace; padding-bottom: .85rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); word-break: break-all; }
     .result-header strong { color: var(--text2); }
     .domain-block { margin-bottom: .85rem; }
     .domain-block:last-child { margin-bottom: 0; }
-    .domain-label {
-      font-size: 10px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: .4rem;
-      letter-spacing: .5px;
-      text-transform: uppercase;
-    }
+    .domain-label { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: .4rem; letter-spacing: .5px; text-transform: uppercase; }
     .dl-q { background: rgba(127,119,221,0.15); color: var(--purple-light); }
     .dl-r { background: rgba(29,158,117,0.15); color: var(--teal-light); }
     .dl-c { background: rgba(55,138,221,0.15); color: var(--blue-light); }
-    .domain-result {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      color: var(--text);
-      padding: 10px 14px;
-      background: var(--bg3);
-      border-radius: var(--radius-sm);
-      border-left: 3px solid transparent;
-      word-break: break-all;
-      line-height: 1.5;
-    }
+    .domain-result { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--text); padding: 10px 14px; background: var(--bg3); border-radius: var(--radius-sm); border-left: 3px solid transparent; word-break: break-all; line-height: 1.5; }
     .dr-q { border-left-color: var(--purple); }
     .dr-r { border-left-color: var(--teal); }
     .dr-c { border-left-color: var(--blue); }
     .impossible { color: var(--text3); font-style: italic; }
 
     /* LOADING */
-    .loading-dots {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      padding: .5rem 0;
-    }
-    .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--purple);
-      animation: bounce .6s infinite;
-    }
+    .loading-dots { display: none; align-items: center; gap: 5px; padding: .5rem 0; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); animation: bounce .6s infinite; }
     .dot:nth-child(2) { animation-delay: .12s; }
     .dot:nth-child(3) { animation-delay: .24s; }
-    @keyframes bounce {
-      0%, 60%, 100% { transform: translateY(0); }
-      30% { transform: translateY(-7px); }
-    }
+    @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
 
     /* ERROR */
-    .error-msg {
-      display: none;
-      color: #f09595;
-      font-size: 13px;
-      margin-top: .6rem;
-      padding: 8px 12px;
-      background: rgba(240,149,149,0.08);
-      border-radius: var(--radius-sm);
-      border-left: 3px solid #E24B4A;
-    }
+    .error-msg { display: none; color: #f09595; font-size: 13px; margin-top: .6rem; padding: 8px 12px; background: rgba(240,149,149,0.08); border-radius: var(--radius-sm); border-left: 3px solid #E24B4A; }
 
     /* HISTORY */
-    .history-title {
-      font-size: 11px;
-      color: var(--text3);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: .6rem;
-      font-weight: 500;
-    }
-    .history-item {
-      font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg3);
-      margin-bottom: .35rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: background .1s;
-      color: var(--text2);
-      gap: 1rem;
-    }
+    .history-title { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: .6rem; font-weight: 500; }
+    .history-item { font-size: 12px; font-family: 'JetBrains Mono', monospace; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg3); margin-bottom: .35rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background .1s; color: var(--text2); gap: 1rem; }
     .history-item:hover { background: #252540; color: var(--text); }
-    .history-preview {
-      color: var(--text3);
-      font-size: 11px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 220px;
-    }
+    .history-preview { color: var(--text3); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
 
     /* SYNTAX GUIDE */
-    .syntax-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: .5rem;
-      margin-top: .5rem;
-    }
-    .syntax-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 12px;
-      background: var(--bg3);
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-    }
+    .syntax-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .5rem; margin-top: .5rem; }
+    .syntax-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; background: var(--bg3); border-radius: var(--radius-sm); font-size: 13px; }
     .syntax-math { color: var(--text2); }
     .syntax-code { font-family: 'JetBrains Mono', monospace; color: var(--purple-light); font-size: 12px; }
 
     /* FOOTER */
-    .footer {
-      text-align: center;
-      padding: 2rem 1rem;
-      font-size: 12px;
-      color: var(--text3);
-      border-top: 1px solid var(--border);
-    }
-    .footer a { color: var(--text3); text-decoration: none; }
-    .footer a:hover { color: var(--text2); }
+    .footer { text-align: center; padding: 2rem 1rem; font-size: 12px; color: var(--text3); border-top: 1px solid var(--border); }
 
-    /* SCROLL FADE-IN */
+    /* FADE IN */
     .fade-in { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
   </style>
@@ -329,7 +130,6 @@
   <div class="math-deco" style="top:62%;right:2%">(x-i)(x+i)</div>
   <div class="math-deco" style="top:38%;left:15%">∀x ∈ ℂ</div>
   <div class="math-deco" style="top:40%;right:12%">√2 · i</div>
-
   <div class="hero-inner">
     <div class="hero-eyebrow">수학 계산 도구</div>
     <h1 class="hero-title">손민수의 <span>인수분해</span> 연구소</h1>
@@ -343,19 +143,16 @@
 </div>
 
 <div class="main">
-
-  <!-- INPUT CARD -->
   <div class="card fade-in">
     <div class="card-label">다항식 입력</div>
     <div class="input-row">
-      <input class="poly-input" id="polyInput" placeholder="예: x**2 + 1" autocomplete="off" spellcheck="false" />
+      <input class="poly-input" id="polyInput" placeholder="예: x^2 + 1  또는  2x^3 - 5x + 3" autocomplete="off" spellcheck="false" />
       <button class="go-btn" id="goBtn" onclick="factorize()">분해하기</button>
     </div>
     <div class="examples-row" id="examplesRow"></div>
     <div class="error-msg" id="errMsg"></div>
   </div>
 
-  <!-- RESULT CARD -->
   <div class="card fade-in" id="resultArea" style="display:none">
     <div class="result-header" id="resultHeader"></div>
     <div id="resultDomains"></div>
@@ -364,169 +161,423 @@
     </div>
   </div>
 
-  <!-- HISTORY CARD -->
   <div class="card fade-in" id="historyCard" style="display:none">
     <div class="history-title">최근 계산 기록</div>
     <div id="historyList"></div>
   </div>
 
-  <!-- SYNTAX CARD -->
   <div class="card fade-in">
     <div class="card-label">입력 형식 안내</div>
     <div class="syntax-grid">
-      <div class="syntax-row"><span class="syntax-math">x²</span><span class="syntax-code">x**2</span></div>
-      <div class="syntax-row"><span class="syntax-math">x³</span><span class="syntax-code">x**3</span></div>
-      <div class="syntax-row"><span class="syntax-math">3x</span><span class="syntax-code">3*x</span></div>
-      <div class="syntax-row"><span class="syntax-math">2x²+1</span><span class="syntax-code">2*x**2+1</span></div>
-      <div class="syntax-row"><span class="syntax-math">x⁴-1</span><span class="syntax-code">x**4-1</span></div>
-      <div class="syntax-row"><span class="syntax-math">복소수 허수</span><span class="syntax-code">I (대문자)</span></div>
+      <div class="syntax-row"><span class="syntax-math">x²</span><span class="syntax-code">x^2</span></div>
+      <div class="syntax-row"><span class="syntax-math">x³</span><span class="syntax-code">x^3</span></div>
+      <div class="syntax-row"><span class="syntax-math">3x</span><span class="syntax-code">3x 또는 3*x</span></div>
+      <div class="syntax-row"><span class="syntax-math">2x²+1</span><span class="syntax-code">2x^2+1</span></div>
+      <div class="syntax-row"><span class="syntax-math">x⁴-1</span><span class="syntax-code">x^4-1</span></div>
+      <div class="syntax-row"><span class="syntax-math">곱셈 생략 가능</span><span class="syntax-code">2x, 3x^2 등</span></div>
     </div>
   </div>
-
 </div>
 
-<div class="footer">
-  손민수 인수분해 연구소 &nbsp;·&nbsp; Powered by Claude AI &nbsp;·&nbsp; 수학은 아름답다 ✦
-</div>
+<div class="footer">손민수 인수분해 연구소 &nbsp;·&nbsp; 수학은 아름답다 ✦</div>
 
 <script>
-  const EXAMPLES = [
-    "x**2 + 1",
-    "x**2 - 2",
-    "x**4 - 1",
-    "x**3 + 1",
-    "x**2 + 4",
-    "2*x**2 + 7*x + 3",
-    "x**3 - 6*x**2 + 11*x - 6"
-  ];
+// ─── Polynomial Factorization Engine ───────────────────────────────────────
 
-  const exRow = document.getElementById('examplesRow');
-  EXAMPLES.forEach(e => {
-    const chip = document.createElement('span');
-    chip.className = 'ex-chip';
-    chip.textContent = e;
-    chip.onclick = () => { document.getElementById('polyInput').value = e; factorize(); };
-    exRow.appendChild(chip);
-  });
+// Preprocess input: allow "2x^2" style without "*"
+function preprocess(expr) {
+  return expr
+    .replace(/\s+/g, '')
+    .replace(/(\d)(x)/g, '$1*$2')   // 2x → 2*x
+    .replace(/(x)(\d)/g, '$1^$2')   // x2 → x^2 (edge case)
+    .replace(/\^/g, '^');
+}
 
-  document.getElementById('polyInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') factorize();
-  });
+// Extract polynomial coefficients using math.js
+function getCoeffs(expr) {
+  try {
+    const node = math.parse(preprocess(expr));
+    const poly = math.rationalize(node, {}, true);
+    // collect coefficients for degree 0..n
+    const coeffs = [];
+    let deg = 0;
+    // try symbolic differentiation approach
+    let f = node;
+    for (let i = 0; i <= 20; i++) {
+      try {
+        const c = math.evaluate(f.toString().replace(/x/g, '0'));
+        if (!isFinite(c)) break;
+        coeffs.push(c / factorial(i));
+        f = math.derivative(f, 'x');
+        if (f.toString() === '0') break;
+      } catch(e) { break; }
+    }
+    return coeffs;
+  } catch(e) { return null; }
+}
 
-  let history = [];
+function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n-1);
+}
 
-  async function factorize() {
-    const input = document.getElementById('polyInput').value.trim();
-    if (!input) return;
+// Evaluate polynomial at x
+function evalPoly(coeffs, x) {
+  let result = math.complex(0, 0);
+  let xpow = math.complex(1, 0);
+  const cx = math.complex(x.re !== undefined ? x.re : x, x.im || 0);
+  for (let i = 0; i < coeffs.length; i++) {
+    result = math.add(result, math.multiply(coeffs[i], xpow));
+    xpow = math.multiply(xpow, cx);
+  }
+  return result;
+}
 
-    const errMsg = document.getElementById('errMsg');
-    errMsg.style.display = 'none';
-    const resultArea = document.getElementById('resultArea');
-    const loadingDots = document.getElementById('loadingDots');
-    const resultDomains = document.getElementById('resultDomains');
-    const resultHeader = document.getElementById('resultHeader');
+// Find all complex roots using Durand-Kerner method
+function findRoots(coeffs) {
+  const n = coeffs.length - 1;
+  if (n <= 0) return [];
+  if (n === 1) return [math.complex(-coeffs[0] / coeffs[1], 0)];
 
-    resultArea.style.display = 'block';
-    resultDomains.innerHTML = '';
-    resultHeader.innerHTML = '';
-    loadingDots.style.display = 'flex';
-    document.getElementById('goBtn').disabled = true;
+  // Normalize
+  const lead = coeffs[n];
+  const norm = coeffs.map(c => c / lead);
 
-    const systemPrompt = `You are a polynomial factorization engine. Given a polynomial expression string, factorize it in three domains: rational (Q), real (R), and complex (C).
+  // Initial guesses on a circle
+  let roots = [];
+  for (let k = 0; k < n; k++) {
+    const angle = 2 * Math.PI * k / n;
+    roots.push(math.complex(0.4 * Math.cos(angle), 0.4 * Math.sin(angle)));
+  }
 
-CRITICAL: Return ONLY valid JSON. No markdown, no backticks, no explanation.
-
-Format:
-{"rational": "result or null", "real": "result or null", "complex": "result or null", "error": null}
-
-Rules:
-- Use sympy-style notation: (x - 2)*(x + 3), I for imaginary unit, sqrt() for radicals
-- If cannot be factored in a domain, return null for that domain
-- If input is invalid, set error to a short message in Korean
-- For complex: always try to factor completely
-- Do NOT include the original expression if it cannot be factored — return null instead`;
-
-    try {
-      const resp = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: 500,
-          system: systemPrompt,
-          messages: [{ role: "user", content: `Factorize this polynomial: ${input}` }]
-        })
-      });
-
-      const data = await resp.json();
-      const text = data.content?.map(i => i.text || '').join('').replace(/```json|```/g, '').trim();
-
-      let parsed;
-      try { parsed = JSON.parse(text); } catch (e) { throw new Error("응답 파싱 실패"); }
-
-      loadingDots.style.display = 'none';
-
-      if (parsed.error) {
-        errMsg.textContent = '입력 오류: ' + parsed.error;
-        errMsg.style.display = 'block';
-        resultArea.style.display = 'none';
-        document.getElementById('goBtn').disabled = false;
-        return;
+  // Iterate
+  for (let iter = 0; iter < 500; iter++) {
+    let maxDelta = 0;
+    const newRoots = roots.map((ri, i) => {
+      let denom = math.complex(1, 0);
+      for (let j = 0; j < n; j++) {
+        if (i !== j) denom = math.multiply(denom, math.subtract(ri, roots[j]));
       }
+      const fVal = evalPoly(norm, ri);
+      const delta = math.divide(fVal, denom);
+      maxDelta = Math.max(maxDelta, math.abs(delta));
+      return math.subtract(ri, delta);
+    });
+    roots = newRoots;
+    if (maxDelta < 1e-12) break;
+  }
+  return roots;
+}
 
-      resultHeader.innerHTML = `<strong>▸</strong> ${input}`;
+// Format a complex number nicely
+function fmtComplex(z, tol=1e-7) {
+  const re = Math.abs(z.re) < tol ? 0 : z.re;
+  const im = Math.abs(z.im) < tol ? 0 : z.im;
+  if (im === 0) return fmtNum(re);
+  if (re === 0) return fmtNum(im) + 'i';
+  const sign = im > 0 ? ' + ' : ' - ';
+  return fmtNum(re) + sign + fmtNum(Math.abs(im)) + 'i';
+}
 
-      const DOMAINS = [
-        { key: 'rational', label: '유리수 범위 (ℚ)', cls: 'q' },
-        { key: 'real',     label: '실수 범위 (ℝ)',   cls: 'r' },
-        { key: 'complex',  label: '복소수 범위 (ℂ)', cls: 'c' }
-      ];
+function fmtNum(n) {
+  if (Math.abs(n - Math.round(n)) < 1e-7) return String(Math.round(n));
+  // Check simple fractions
+  for (let d = 1; d <= 20; d++) {
+    const num = Math.round(n * d);
+    if (Math.abs(num / d - n) < 1e-7) {
+      if (d === 1) return String(num);
+      return num + '/' + d;
+    }
+  }
+  // Check simple surds √k/d
+  for (let d = 1; d <= 4; d++) {
+    for (let k = 2; k <= 20; k++) {
+      const val = Math.sqrt(k) / d;
+      if (Math.abs(val - Math.abs(n)) < 1e-7) {
+        const sign = n < 0 ? '-' : '';
+        return sign + (d === 1 ? `√${k}` : `√${k}/${d}`);
+      }
+    }
+  }
+  return n.toFixed(4);
+}
 
-      DOMAINS.forEach(d => {
-        const val = parsed[d.key];
-        const block = document.createElement('div');
-        block.className = 'domain-block';
-        block.innerHTML = `
-          <div class="domain-label dl-${d.cls}">${d.label}</div>
-          <div class="domain-result dr-${d.cls}${!val ? ' impossible' : ''}">${val || '인수분해 불가'}</div>
-        `;
-        resultDomains.appendChild(block);
-      });
+// Format a root as "(x - root)" factor string
+function fmtFactor(root, tol=1e-7) {
+  const re = Math.abs(root.re) < tol ? 0 : root.re;
+  const im = Math.abs(root.im) < tol ? 0 : root.im;
 
-      history.unshift({ input, rational: parsed.rational, real: parsed.real, complex: parsed.complex });
-      if (history.length > 6) history.pop();
-      renderHistory();
+  if (im === 0) {
+    // Real root: (x - r)
+    if (re === 0) return 'x';
+    const sign = re > 0 ? ' - ' : ' + ';
+    return `(x${sign}${fmtNum(Math.abs(re))})`;
+  } else {
+    // Complex root
+    const reStr = re === 0 ? '' : (re > 0 ? ` - ${fmtNum(re)}` : ` + ${fmtNum(Math.abs(re))}`);
+    const imStr = im > 0 ? ` - ${fmtNum(im)}i` : ` + ${fmtNum(Math.abs(im))}i`;
+    return `(x${reStr}${imStr})`;
+  }
+}
 
-    } catch (err) {
-      loadingDots.style.display = 'none';
-      errMsg.textContent = '오류가 발생했습니다: ' + err.message;
-      errMsg.style.display = 'block';
+// Pair complex conjugate roots into real quadratics
+function pairConjugates(roots, tol=1e-6) {
+  const used = new Array(roots.length).fill(false);
+  const pairs = []; // {type, roots}
+
+  for (let i = 0; i < roots.length; i++) {
+    if (used[i]) continue;
+    const r = roots[i];
+    if (Math.abs(r.im) < tol) {
+      // Real root
+      pairs.push({ type: 'real', root: r });
+      used[i] = true;
+    } else {
+      // Find conjugate
+      let found = false;
+      for (let j = i + 1; j < roots.length; j++) {
+        if (used[j]) continue;
+        const s = roots[j];
+        if (Math.abs(r.re - s.re) < tol && Math.abs(r.im + s.im) < tol) {
+          pairs.push({ type: 'conjugate', r1: r, r2: s });
+          used[i] = used[j] = true;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        pairs.push({ type: 'complex', root: r });
+        used[i] = true;
+      }
+    }
+  }
+  return pairs;
+}
+
+// Format quadratic from conjugate pair: x^2 - 2re*x + (re^2+im^2)
+function fmtQuadratic(r1, r2, tol=1e-7) {
+  const re = Math.abs(r1.re) < tol ? 0 : r1.re;
+  const im = r1.im;
+  const b = -2 * re;
+  const c = re * re + im * im;
+
+  let s = 'x²';
+  if (Math.abs(b) > tol) {
+    const bStr = fmtNum(Math.abs(b));
+    s += b > 0 ? ` + ${bStr}x` : ` - ${bStr}x`;
+  }
+  if (Math.abs(c) > tol) {
+    const cStr = fmtNum(Math.abs(c));
+    s += c > 0 ? ` + ${cStr}` : ` - ${cStr}`;
+  }
+  return `(${s})`;
+}
+
+// Main factorization function
+function factorizePolynomial(expr) {
+  try {
+    const cleaned = preprocess(expr);
+    const node = math.parse(cleaned);
+
+    // Get coefficients
+    const coeffs = getCoeffs(expr);
+    if (!coeffs || coeffs.length < 2) {
+      return { error: '유효한 다항식을 입력해주세요 (예: x^2 - 5x + 6)' };
     }
 
-    document.getElementById('goBtn').disabled = false;
-  }
+    const deg = coeffs.length - 1;
+    const lead = coeffs[deg];
 
-  function renderHistory() {
-    const card = document.getElementById('historyCard');
-    const list = document.getElementById('historyList');
-    if (history.length === 0) { card.style.display = 'none'; return; }
-    card.style.display = 'block';
-    list.innerHTML = '';
-    history.forEach(h => {
-      const preview = h.complex || h.real || h.rational || '불가';
-      const item = document.createElement('div');
-      item.className = 'history-item';
-      item.innerHTML = `<span>${h.input}</span><span class="history-preview">${preview}</span>`;
-      item.onclick = () => { document.getElementById('polyInput').value = h.input; factorize(); };
-      list.appendChild(item);
+    // Trivial cases
+    if (deg === 0) return { rational: fmtNum(coeffs[0]), real: fmtNum(coeffs[0]), complex: fmtNum(coeffs[0]) };
+    if (deg === 1) {
+      const r = fmtFactor({ re: -coeffs[0]/coeffs[1], im: 0 });
+      const s = lead !== 1 ? `${fmtNum(lead)}·${r}` : r;
+      return { rational: s, real: s, complex: s };
+    }
+
+    // Find all roots
+    const roots = findRoots(coeffs);
+    const tol = 1e-6;
+
+    // Clean roots
+    const cleanRoots = roots.map(r => ({
+      re: Math.abs(r.re) < tol ? 0 : r.re,
+      im: Math.abs(r.im) < tol ? 0 : r.im
+    }));
+
+    const leadStr = (Math.abs(lead - 1) < tol) ? '' : fmtNum(lead) + '·';
+
+    // ── COMPLEX factorization (all linear factors) ──
+    const complexFactors = cleanRoots.map(r => fmtFactor(r)).join('·');
+    const complexResult = leadStr + complexFactors;
+
+    // ── REAL factorization (pair complex conjugates into quadratics) ──
+    const pairs = pairConjugates(cleanRoots);
+    let realParts = [];
+    let hasImaginary = false;
+
+    for (const p of pairs) {
+      if (p.type === 'real') {
+        realParts.push(fmtFactor(p.root));
+      } else if (p.type === 'conjugate') {
+        realParts.push(fmtQuadratic(p.r1, p.r2));
+        hasImaginary = true; // cannot factor further in ℝ
+      } else {
+        // unpaired complex — shouldn't happen for real coefficients
+        hasImaginary = true;
+      }
+    }
+    const realResult = hasImaginary
+      ? leadStr + realParts.join('·')
+      : leadStr + realParts.join('·');
+
+    // ── RATIONAL factorization (only integer/rational roots kept) ──
+    let rationalParts = [];
+    let leftoverQuadratics = [];
+    let isFullyRational = true;
+
+    for (const p of pairs) {
+      if (p.type === 'real') {
+        const r = p.root.re;
+        // Check if rational
+        let isRat = false;
+        for (let d = 1; d <= 20; d++) {
+          if (Math.abs(Math.round(r * d) - r * d) < 1e-7) { isRat = true; break; }
+        }
+        if (isRat) {
+          rationalParts.push(fmtFactor(p.root));
+        } else {
+          isFullyRational = false;
+          leftoverQuadratics.push(fmtFactor(p.root)); // irrational real root
+        }
+      } else if (p.type === 'conjugate') {
+        isFullyRational = false;
+        leftoverQuadratics.push(fmtQuadratic(p.r1, p.r2));
+      } else {
+        isFullyRational = false;
+      }
+    }
+
+    let rationalResult;
+    const allRatParts = [...rationalParts, ...leftoverQuadratics];
+    if (allRatParts.length > 0) {
+      rationalResult = leadStr + allRatParts.join('·');
+    } else {
+      rationalResult = null; // can't factor
+    }
+
+    // If rational result same as original (no factoring happened), set null
+    const rationalFactorCount = allRatParts.length;
+    if (rationalFactorCount <= 1 && deg > 1 && !isFullyRational) {
+      rationalResult = null;
+    }
+    if (rationalFactorCount === 1 && isFullyRational) {
+      rationalResult = null;
+    }
+
+    return {
+      rational: rationalResult,
+      real: realResult === (leadStr + '(x)') ? null : realResult,
+      complex: complexResult
+    };
+
+  } catch (e) {
+    return { error: '파싱 오꥘: ' + e.message + '\n올바른 형식처걄 입력해주세요 (예: x^2 - 5x + 6)' };
+  }
+}
+
+// ─── UI Logic ───────────────────────────────────────────────────────────────
+
+const EXAMPLES = ['x^2 + 1', 'x^2 - 2', 'x^4 - 1', 'x^3 + 1', 'x^2 + 4', '2x^2 + 7x + 3', 'x^3 - 6x^2 + 11x - 6'];
+
+const exRow = document.getElementById('examplesRow');
+EXAMPLES.forEach(e => {
+  const chip = document.createElement('span');
+  chip.className = 'ex-chip'; chip.textContent = e;
+  chip.onclick = () => { document.getElementById('polyInput').value = e; factorize(); };
+  exRow.appendChild(chip);
+});
+
+document.getElementById('polyInput').addEventListener('keydown', e => { if (e.key === 'Enter') factorize(); });
+
+let history = [];
+
+function factorize() {
+  const input = document.getElementById('polyInput').value.trim();
+  if (!input) return;
+
+  const errMsg = document.getElementById('errMsg');
+  errMsg.style.display = 'none';
+  const resultArea = document.getElementById('resultArea');
+  const loadingDots = document.getElementById('loadingDots');
+  const resultDomains = document.getElementById('resultDomains');
+  const resultHeader = document.getElementById('resultHeader');
+
+  resultArea.style.display = 'block';
+  resultDomains.innerHTML = '';
+  resultHeader.innerHTML = '';
+  loadingDots.style.display = 'flex';
+  document.getElementById('goBtn').disabled = true;
+
+  setTimeout(() => {
+    const result = factorizePolynomial(input);
+    loadingDots.style.display = 'none';
+
+    if (result.error) {
+      errMsg.textContent = result.error;
+      errMsg.style.display = 'block';
+      resultArea.style.display = 'none';
+      document.getElementById('goBtn').disabled = false;
+      return;
+    }
+
+    resultHeader.innerHTML = `<strong>▸</strong> ${input}`;
+
+    const DOMAINS = [
+      { key: 'rational', label: '유리수 범위 (ℚ*', cls: 'q' },
+      { key: 'real',     label: '실수 범위 (ℝ)',   cls: 'r' },
+      { key: 'complex',  label: '복소수 범위 (ℂ)', cls: 'c' }
+    ];
+
+    DOMAINS.forEach(d => {
+      const val = result[d.key];
+      const block = document.createElement('div');
+      block.className = 'domain-block';
+      block.innerHTML = `
+        <div class="domain-label dl-${d.cls}">${d.label}</div>
+        <div class="domain-result dr-${d.cls}${!val ? ' impossible' : ''}">${val || '인수분해 가}}</div>
+      `;
+      resultDomains.appendChild(block);
     });
-  }
 
-  // Fade-in on scroll
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    history.unshift({ input, ...result });
+    if (history.length > 6) history.pop();
+    renderHistory();
+    document.getElementById('goBtn').disabled = false;
+  }, 50);
+}
+
+function renderHistory() {
+  const card = document.getElementById('historyCard');
+  const list = document.getElementById('historyList');
+  if (history.length === 0) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  list.innerHTML = '';
+  history.forEach(h => {
+    const preview = h.complex || h.real || h.rational || '불가';
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    item.innerHTML = `<span>${h.input}</span><span class="history-preview">${preview}</span>`;
+    item.onclick = () => { document.getElementById('polyInput').value = h.input; factorize(); };
+    list.appendChild(item);
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
